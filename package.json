@@ -9,11 +9,17 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
     "@astrojs/sitemap": "^3.7.3",
     "@portabletext/to-html": "^6",
     "@portabletext/types": "^4",
     "@sanity/client": "^8",
     "@sanity/image-url": "^2",
     "astro": "^7.2.6"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261201.1",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.170.0"
   }
 }

@@ -50,6 +50,44 @@ npm run dev               # http://localhost:4321
 | `/src/sanity/lib/` | Read-only Sanity client + GROQ queries for the blog |
 | `/src/content/` | Markdown for shop, resources, work (the blog is **not** here) |
 | `/studio/` | Sanity Studio — post schema only, own `package.json`, deployed to sanity.studio |
+| `/worker/` | Worker code for `POST /api/check` (the website check). Everything else is static. |
+| `wrangler.jsonc` | Worker config: static assets from `dist/`, `/api/*` runs `worker/index.ts` |
+
+## Website check (`/check`)
+
+The landing page for the "Website Check" Instagram carousel. A visitor pastes
+their URL; `/api/check` runs the four checks from the slides and shows the
+results on the page:
+
+| # | Check | How it's measured |
+| --- | --- | --- |
+| 01 | Slow on a phone | Google PageSpeed mobile test (load time + score) |
+| 02 | No clear next step | Scans the page for tap-to-call / book / order / directions near the top |
+| 03 | Google vs. site | Google Places listing vs. the phone, hours and site link on the page |
+| 04 | Doesn't look like you | Claude looks at the phone screenshot; old © year, IG link, share image |
+
+Claude also writes the plain-English findings and the top 3 fixes. Every
+finished check is emailed to the Web3Forms inbox (subject `Website Check: …`).
+If the visitor fills in "Let's fix that", a second email arrives
+(`🔥 Website Check lead: …`) with their contact info, interests and the findings.
+
+**Secrets** (Cloudflare → Workers & Pages → 1818creative → Settings →
+Variables and Secrets, type *Secret*):
+
+| Name | Required | Where to get it |
+| --- | --- | --- |
+| `ANTHROPIC_API_KEY` | Yes, for written reviews + check 04 | console.anthropic.com → API keys. Set a monthly spend limit there. |
+| `PAGESPEED_API_KEY` | Yes, for check 01 | console.cloud.google.com → enable *PageSpeed Insights API* → Credentials → API key (free) |
+| `GOOGLE_PLACES_API_KEY` | Optional, makes check 03 real | Same Google project → enable *Places API (New)*. Billed per lookup after Google's free monthly allowance. |
+
+Missing keys don't break the page: that part falls back to simpler rules.
+`CHECK_MODEL` in `wrangler.jsonc` picks the Claude model (`claude-opus-5-5`
+by default, ~5¢ a check; `claude-sonnet-5-5` is about half). Same URL within an
+hour is served from cache, and each visitor is limited to 5 checks a minute.
+
+Local test: `npm run build && npx wrangler dev`, then open
+`http://localhost:8787/check/`. Put keys in a `.dev.vars` file (git-ignored).
+Prefill links for DMs: `https://1818creative.com/check?url=theirsite.com`.
 
 ## Common tasks
 

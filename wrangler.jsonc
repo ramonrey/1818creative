@@ -1,0 +1,28 @@
+// Cloudflare Worker config. Workers Builds runs `npm run build`, then
+// `npx wrangler deploy`, which reads this file.
+//   - Static site: the Astro build in ./dist, served as assets.
+//   - worker/index.ts: only /api/* runs code (the website check behind /check).
+// Secrets (set in the dashboard: Worker -> Settings -> Variables and Secrets,
+// or `npx wrangler secret put NAME`): ANTHROPIC_API_KEY, PAGESPEED_API_KEY,
+// and optionally GOOGLE_PLACES_API_KEY.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "1818creative",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    // Claude model that writes the review. claude-sonnet-5-5 costs about half.
+    "CHECK_MODEL": "claude-opus-5-5"
+  },
+  // 5 checks per minute per visitor IP.
+  "ratelimits": [
+    { "name": "CHECK_LIMITER", "namespace_id": "1818", "simple": { "limit": 5, "period": 60 } }
+  ],
+  "observability": { "enabled": true }
+}
