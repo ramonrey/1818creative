@@ -5,6 +5,7 @@ category: 'web-development'
 client: 'Anaya Vineyards'
 year: 2023
 image: '/images/projects/anaya-1.jpg'
+imagePosition: '78% top'
 secondaryImage: '/images/projects/anayaFB.jpg'
 tertiaryImage: '/images/projects/anayaLeft.jpg'
 quaternaryImage: '/images/projects/anayaRight.jpg'

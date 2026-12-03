@@ -40,6 +40,8 @@ const work = defineCollection({
     title: z.string(),
     description: z.string(),
     image: z.string(),
+    // Optional crop for the /work card image (CSS object-position), e.g. 'center top'
+    imagePosition: z.string().optional(),
     secondaryImage: z.string().optional(),
     tertiaryImage: z.string().optional(),
     quaternaryImage: z.string().optional(),
