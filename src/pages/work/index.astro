@@ -92,9 +92,6 @@ const categories = ['all', 'web-development', 'mobile-app', 'ui-ux-design', 'bra
                       )}
                       <div class="actions">
                         <a class="btn-cta" href={href}>View case study <span aria-hidden="true">→</span></a>
-                        {d.projectUrl && (
-                          <a class="btn-ghost" href={d.projectUrl} target="_blank" rel="noopener">Visit site <span aria-hidden="true">↗</span></a>
-                        )}
                       </div>
                     </>
                   ) : (
@@ -390,8 +387,7 @@ const categories = ['all', 'web-development', 'mobile-app', 'ui-ux-design', 'bra
   }
 
   .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-  .btn-cta,
-  .btn-ghost {
+  .btn-cta {
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
@@ -399,12 +395,11 @@ const categories = ['all', 'web-development', 'mobile-app', 'ui-ux-design', 'bra
     border-radius: var(--radius-btn);
     font-weight: 500;
     text-decoration: none;
-    transition: background 0.2s, border-color 0.2s;
+    background: var(--btn-bg);
+    color: var(--btn-fg);
+    transition: background 0.2s;
   }
-  .btn-cta { background: var(--btn-bg); color: var(--btn-fg); }
   .btn-cta:hover { background: var(--btn-bg-hover); }
-  .btn-ghost { border: 1px solid var(--border); color: var(--heading); }
-  .btn-ghost:hover { border-color: var(--border-strong); }
 
   .sr-only {
     position: absolute;
